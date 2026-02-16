@@ -1,0 +1,354 @@
+:root {
+    --deep-teal: #003d33;
+    --bright-gold: #ffc107;
+    --glass-white: rgba(255, 255, 255, 0.1);
+    --bg-color: #040c0b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--bg-color);
+    color: white;
+    display: flex;
+    flex-direction: column; /* সবকিছু ওপর-নিচ করার জন্য */
+    align-items: center;
+    min-height: 100vh;
+}
+
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 900px; /* ড্যাশবোর্ড খুব বেশি চওড়া হবে না */
+    display: flex;
+    flex-direction: column; /* এলিমেন্টগুলো একটার নিচে একটা থাকবে */
+    gap: 20px;
+}
+
+/* ওপরের মেইন প্যানেল */
+.live-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--deep-teal), #00251a);
+    padding: 30px;
+    border-radius: 25px;
+    border: 2px solid var(--bright-gold);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    text-align: center;
+    gap: 20px;
+}
+
+.panel-left, .panel-right {
+    flex: 1 1 300px;
+}
+
+/* এই কোডটুকু আগের টাইমার কোডের জায়গায় বসাও */
+#live-time, #main-timer {
+    font-size: clamp(1.4rem, 7vw, 2.8rem) !important; /* মোবাইলে অনেক ছোট হবে, পিসিতে বড় থাকবে */
+    font-weight: 700;
+    margin: 5px 0;
+    display: block;
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip; /* বর্ডারের বাইরে গেলেই কেটে দেবে, বাইরে ভাসবে না */
+}
+
+
+
+/* একদম নিচের দিকে এই মোবাইল ফিক্স টুকু যোগ করো */
+@media (max-width: 480px) {
+    .live-panel {
+        padding: 10px !important; /* বক্সের ভেতরের জায়গা কমানো */
+        gap: 5px !important;
+    }
+    
+    .panel-left, .panel-right {
+        padding: 5px !important;
+        min-width: 100% !important; /* মোবাইলে একটার নিচে একটা আসবে */
+    }
+
+    #live-time, #main-timer {
+        font-size: 1.6rem !important; /* মোবাইলের জন্য চূড়ান্ত সাইজ */
+    }
+
+    #live-date, #ramadan-date, .location-tag {
+        font-size: 0.75rem !important; /* নিচের ছোট লেখাগুলো আরও ছোট করা হলো */
+    }
+}
+#main-timer { color: var(--bright-gold); }
+
+/* নামাজের কার্ড এরিয়া - যা সবসময় নিচে থাকবে */
+.prayer-times-area {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    width: 100%;
+    
+    /* এই লাইনটি যোগ করো */
+    margin-top: 30px; /* ৩০ পিক্সেল জায়গা নিচে নামাবে, তুমি চাইলে সংখ্যাটা বাড়াতে পারো */
+}
+
+.time-card {
+    background: var(--glass-white);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.time-card span { display: block; font-size: 14px; margin-bottom: 5px; opacity: 0.8; }
+.time-card strong { font-size: 1.2rem; color: var(--bright-gold); }
+
+/* মোবাইল রেসপন্সিভ - যেখানে ম্যাজিক হবে */
+@media (max-width: 768px) {
+    .prayer-times-area {
+        grid-template-columns: repeat(2, 1fr); /* মোবাইলে এক লাইনে ২টা করে আসবে */
+    }
+    
+    /* যদি খুব ছোট মোবাইল হয়, তবে একটার নিচে একটা আসবে */
+    @media (max-width: 480px) {
+        .prayer-times-area {
+            grid-template-columns: 1fr; 
+        }
+    }
+}
+
+/* প্রগ্রেস বার ও অন্যান্য */
+.progress-container {
+    width: 100%; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 10px; margin: 10px 0; overflow: hidden;
+}
+#timer-progress-bar {
+    width: 0%; height: 100%; background: var(--bright-gold);
+    transition: width 1s linear;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* এক্সট্রা ফিচারের জন্য স্টাইল */
+.extra-features {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 40px; /* নামাজের কার্ড থেকে দূরত্ব */
+    padding-bottom: 50px;
+}
+
+.scroll-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; /* ডানে-বামে স্ক্রল হবে */
+    padding: 10px 5px;
+    scrollbar-width: none; /* ফায়ারফক্সে স্ক্রলবার লুকানো */
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none; /* ক্রোম/সাফারিতে স্ক্রলবার লুকানো */
+}
+
+.feature-card {
+    min-width: 280px; /* কার্ডের সাইজ */
+    background: var(--glass-white);
+    border: 1px solid rgba(255,193,7,0.2);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.feature-card h3 {
+    color: var(--bright-gold);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* তসবিহ ডিসপ্লে - যা মোবাইলে নিজে থেকে ছোট হবে */
+.tasbih-display {
+    font-size: clamp(1.5rem, 8vw, 2.5rem); /* ল্যাপটপে ২.৫ আর মোবাইলে ১.৫ সাইজ হবে */
+    font-weight: bold;
+    color: var(--bright-gold);
+    margin: 10px 0;
+    background: rgba(0, 0, 0, 0.2); /* হালকা ব্যাকগ্রাউন্ড যেন সংখ্যা ফুটে ওঠে */
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* তসবিহ বাটনগুলোর সাইজ অ্যাডজাস্ট */
+.tasbih-btn {
+    background: var(--bright-gold);
+    border: none;
+    color: #000;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    width: 80%; /* মোবাইলে যেন বাটনটা সুন্দর দেখায় */
+}
+
+.reset-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+/* মোবাইল স্ক্রিনের জন্য চূড়ান্ত টাচ */
+@media (max-width: 480px) {
+    .feature-card {
+        min-width: 250px; /* কার্ডের চওড়া কমানো হলো */
+        padding: 15px;
+    }
+    .tasbih-display {
+        font-size: 1.8rem; /* মোবাইলের জন্য ফিক্সড সুন্দর সাইজ */
+    }
+}
+
+
+/* বিজ্ঞাপনের জন্য স্পেশাল ডিজাইন */
+.ad-section {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.ad-placeholder {
+    background: rgba(255, 255, 255, 0.05); /* হালকা স্বচ্ছ ব্যাকগ্রাউন্ড */
+    border: 1px dashed var(--bright-gold); /* গোল্ডেন ড্যাশ বর্ডার */
+    color: #888;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* মোবাইলে অ্যাড এর সাইজ ঠিক রাখা */
+@media (max-width: 600px) {
+    .ad-placeholder {
+        font-size: 12px;
+        padding: 15px;
+        min-height: 60px;
+    }
+}
+
+
+.main-menu {
+    width: 100%;
+    background: var(--deep-teal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--bright-gold);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--bright-gold);
+}
+
+@media (max-width: 600px) {
+    .nav-links { display: none; } /* মোবাইলের জন্য পরে ড্রয়ার মেনু করব */
+}
+
+
+
+
+
+
+/* মোবাইলে দোয়ার পেজ ঠিক রাখার জন্য */
+@media (max-width: 600px) {
+    .dua-container {
+        padding: 15px; /* মোবাইলে দুই পাশে অল্প গ্যাপ */
+    }
+    .dua-card {
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 15px;
+    }
+    .arabic {
+        font-size: 1.5rem; /* মোবাইলে আরবিক লেখা একটু ছোট কিন্তু স্পষ্ট */
+        line-height: 2;
+    }
+    .dua-card h2 {
+        font-size: 1.1rem; /* শিরোনাম মোবাইলের মাপে */
+    }
+}
+
+
+
+
+/* মোবাইলে দোয়ার পেজ ঠিক রাখার জন্য */
+@media (max-width: 600px) {
+    .dua-container {
+        padding: 15px; /* মোবাইলে দুই পাশে অল্প গ্যাপ */
+    }
+    .dua-card {
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 15px;
+    }
+    .arabic {
+        font-size: 1.5rem; /* মোবাইলে আরবিক লেখা একটু ছোট কিন্তু স্পষ্ট */
+        line-height: 2;
+    }
+    .dua-card h2 {
+        font-size: 1.1rem; /* শিরোনাম মোবাইলের মাপে */
+    }
+}
+
+
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-overflow-scrolling: touch; /* মোবাইলে মাখনের মতো স্ক্রলিং */
+}
+
+/* মোবাইলে হাদিস পেজ ফিক্স */
+@media (max-width: 600px) {
+    .hadith-text { font-size: 1rem; }
+    .hadith-container { padding: 10px; }
+}

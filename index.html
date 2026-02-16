@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Live Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+
+
+    <nav class="main-menu">
+    <div class="logo">Islamic Pro</div>
+    <ul class="nav-links">
+        <li><a href="index.html">হোম</a></li>
+        <li><a href="dua.html">দোয়ার ভাণ্ডার</a></li>
+        <li><a href="hadith.html">হাদিস</a></li>
+    </ul>
+</nav>
+
+
+
+
+
+
+    <div class="ad-section top-ad">
+    <small style="color: #666; display: block; margin-bottom: 5px;">বিজ্ঞাপন</small>
+    <div class="ad-placeholder">আপনার ব্যানার অ্যাড এখানে দেখাবে (৭২৮x৯০)</div>
+</div>
+
+
+
+
+
+    <div class="dashboard-wrapper">
+        <header class="live-panel">
+            <div class="panel-left">
+                <div class="clock-box">
+                    <p class="label">বর্তমান সময়</p>
+                    <h1 id="live-time">00:00:00</h1>
+                    <p id="live-date">তারিখ লোড হচ্ছে...</p>
+                </div>
+            </div>
+            
+
+            <div class="panel-right">
+    <div class="countdown-box" id="timer-container">
+        <p class="label" id="timer-label">ইফতারের বাকি</p>
+        <h1 id="main-timer">00:00:00</h1>
+        
+        <div class="progress-container">
+            <div id="timer-progress-bar"></div>
+        </div>
+
+        <div id="ramadan-date" style="color: var(--bright-gold); font-size: 1rem; font-weight: 600; margin-top: 10px;">
+            হিজরি তারিখ লোড হচ্ছে...
+        </div>
+
+        <div class="alarm-controls" style="margin-top: 15px;">
+            <button id="alarm-btn" onclick="toggleAlarm()" style="background: none; border: 1px solid var(--bright-gold); color: var(--bright-gold); padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 14px; transition: 0.3s;">
+                🔔 আযান চালু করুন
+            </button>
+        </div>
+
+        <div class="location-tag" style="margin-top: 15px;">📍 লোকেশন লোড হচ্ছে...</div>
+    </div>
+</div>
+
+<audio id="adhan-audio" src="https://www.islamcan.com/common/azan/azan1.mp3"></audio>
+
+
+
+
+            </div>
+
+            
+        </header>
+
+        <main class="prayer-times-area">
+            <div class="time-card" id="card-fajr"><span>ফজর</span> <strong id="fajr">--:--</strong></div>
+            <div class="time-card" id="card-dhuhr"><span>যোহর</span> <strong id="dhuhr">--:--</strong></div>
+            <div class="time-card" id="card-asr"><span>আসর</span> <strong id="asr">--:--</strong></div>
+            <div class="time-card" id="card-maghrib"><span>মাগরিব</span> <strong id="maghrib">--:--</strong></div>
+            <div class="time-card" id="card-isha"><span>এশা</span> <strong id="isha">--:--</strong></div>
+        </main>
+    </div>
+
+
+
+
+    <section class="extra-features">
+    <div class="scroll-container">
+        
+        <div class="feature-card">
+            <h3>📿 ডিজিটাল তসবিহ</h3>
+            <div class="tasbih-display" id="tasbih-count">০</div>
+            <button class="tasbih-btn" onclick="incrementTasbih()">টিপুন</button>
+            <button class="reset-btn" onclick="resetTasbih()">রিসেট</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>📜 আজকের হাদিস</h3>
+            <p id="daily-hadith">"তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে এবং অন্যকে শেখায়।" (বুখারী)</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🤲 ইফতারের দোয়া</h3>
+            <p>ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ </p>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+ 
+<div class="ad-section bottom-ad">
+    <small style="color: #666; display: block; margin-bottom: 5px;">বিজ্ঞাপন</small>
+    <div class="ad-placeholder">নিচের বিজ্ঞাপন এখানে দেখাবে</div>
+</div>
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
